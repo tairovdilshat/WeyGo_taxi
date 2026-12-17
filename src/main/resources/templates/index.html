@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="WeyGo">
+    <link rel="apple-touch-icon" href="/images/icon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script defer src="/pwa.js"></script>
+    <title>Выбор роли · WeyGo</title>
+    <link rel="stylesheet" th:href="@{/css/weygo.css}">
+</head>
+<body class="entry">
+<main class="start">
+    <h1 class="brand">
+        <img th:src="@{/images/weygo.svg}" width="554" height="376" alt="WeyGo" fetchpriority="high">
+    </h1>
+    <nav aria-label="Выбор роли">
+        <a class="button secondary" th:href="@{/login/driver}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 10 2.1-5A2 2 0 0 1 8 4h8a2 2 0 0 1 1.9 1L20 10m-16 0h16l2 3v5H2v-5zM5 14h2m10 0h2M4 18v2m16-2v2"/></svg>
+            Водитель <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a class="button primary" th:href="@{/login/client}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6V21"/></svg>
+            Пассажир <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+    </nav>
+    <button id="install-app" type="button" hidden aria-controls="install-help">Установить WeyGo</button>
+    <p id="install-help" hidden>В Safari нажмите «Поделиться», выберите «На экран Домой» и нажмите «Добавить».</p>
+</main>
+</body>
+</html>

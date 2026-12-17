@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="WeyGo">
+    <link rel="apple-touch-icon" href="/images/icon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script defer src="/pwa.js"></script>
+    <title th:text="|${role.title} · WeyGo|">Личный кабинет · WeyGo</title>
+    <link rel="stylesheet" th:href="@{/css/weygo.css}">
+    <meta name="account-id" th:content="${accountId}">
+    <meta name="csrf-token" th:content="${_csrf.token}">
+    <meta name="csrf-header" th:content="${_csrf.headerName}">
+    <script type="module" th:src="@{/ride-ui/main.js}"></script>
+</head>
+<body class="workspace" th:classappend="${role.name() != 'ADMIN'} ? 'passenger' : ''">
+<main class="card">
+    <header class="account">
+        <span class="logo">WeyGo</span>
+        <div id="driver-summary" th:if="${role.name() == 'DRIVER'}"></div>
+        <div class="identity" th:if="${role.name() == 'ADMIN'}">
+            <strong th:text="${fullName}">Имя</strong>
+            <span th:text="${role.title}">Роль</span>
+        </div>
+        <div id="quick-map" th:if="${role.name() != 'ADMIN'}"></div>
+        <div id="driver-menu" th:if="${role.name() == 'DRIVER'}"></div>
+        <div id="passenger-menu" th:if="${role.name() == 'CLIENT'}" th:attr="data-name=${fullName}"></div>
+        <form id="logout" th:hidden="${role.name() != 'ADMIN'}" th:action="@{/logout}" method="post">
+            <button type="submit" class="secondary">Выйти</button>
+        </form>
+    </header>
+    <div id="ride-app" th:attr="data-role=${role.name()},data-name=${fullName}">
+        <div class="skeleton boot" role="status" aria-label="Загрузка кабинета"><i></i><i></i><i></i></div>
+    </div>
+</main>
+</body>
+</html>

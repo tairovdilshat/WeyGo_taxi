@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="WeyGo">
+    <link rel="apple-touch-icon" href="/images/icon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script defer src="/pwa.js"></script>
+    <title>Регистрация · WeyGo</title>
+    <link rel="stylesheet" th:href="@{/css/weygo.css}">
+</head>
+<body class="auth">
+<main class="card">
+    <header>
+        <a class="back" th:href="${driver} ? @{/login/driver} : @{/login/client}" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg></a>
+        <span class="logo">WeyGo</span>
+    </header>
+    <div class="auth-intro">
+        <div><span th:text="${driver ? 'Водитель' : 'Пассажир'}">Пассажир</span><h1>Регистрация</h1></div>
+    </div>
+    <p class="error" role="alert" th:if="${param.size != null}">Размер каждого фото должен быть до 5 МБ.</p>
+    <form method="post" th:object="${form}" th:action="${driver} ? @{/register/driver} : @{/register/client}"
+          th:enctype="${driver ? 'multipart/form-data' : 'application/x-www-form-urlencoded'}">
+        <div class="error" role="alert" th:if="${#fields.hasAnyErrors()}">
+            <p th:each="error : ${#fields.allErrors()}" th:text="${error}"></p>
+            <p th:if="${driver}">Введите пароль и выберите фотографии заново.</p>
+        </div>
+        <label>Фамилия, имя и отчество
+            <input th:field="*{fullName}" autocomplete="name" placeholder="Фамилия, имя и отчество" maxlength="120" required>
+        </label>
+        <label>Телефон
+            <input type="tel" th:field="*{phone}" autocomplete="tel" placeholder="+996 700 000 000" required>
+        </label>
+        <label>Пароль
+            <input type="password" name="password" autocomplete="new-password" placeholder="Минимум 8 символов" minlength="8" required>
+        </label>
+        <th:block th:if="${driver}">
+            <fieldset>
+                <legend>Паспортные данные</legend>
+                <label>Серия и номер
+                    <input th:field="*{passportNumber}" maxlength="32" required>
+                </label>
+                <label>Кем выдан
+                    <input th:field="*{issuedBy}" maxlength="160" required>
+                </label>
+                <label>Дата выдачи
+                    <input type="date" th:field="*{issuedOn}" required>
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend>Фотографии</legend>
+                <p class="note">JPG или PNG, до 5 МБ и 20 Мп каждое</p>
+                <label>Фото водителя
+                    <input type="file" name="driverPhoto" accept="image/jpeg,image/png" required>
+                </label>
+                <label>Фото документа
+                    <input type="file" name="documentPhoto" accept="image/jpeg,image/png" required>
+                </label>
+                <label>Фото автомобиля
+                    <input type="file" name="carPhoto" accept="image/jpeg,image/png" required>
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend>Автомобиль</legend>
+                <label>Марка
+                    <input th:field="*{brand}" maxlength="60" required>
+                </label>
+                <label>Модель
+                    <input th:field="*{model}" maxlength="60" required>
+                </label>
+                <label>Цвет
+                    <input th:field="*{color}" maxlength="60" required>
+                </label>
+                <label>Госномер
+                    <input th:field="*{plate}" maxlength="60" required>
+                </label>
+            </fieldset>
+        </th:block>
+        <button class="primary" type="submit">Зарегистрироваться</button>
+    </form>
+    <a class="button secondary" th:href="${driver} ? @{/login/driver} : @{/login/client}">Уже есть аккаунт</a>
+</main>
+</body>
+</html>

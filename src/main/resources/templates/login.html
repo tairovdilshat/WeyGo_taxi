@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="WeyGo">
+    <link rel="apple-touch-icon" href="/images/icon-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <script defer src="/pwa.js"></script>
+    <title>Вход · WeyGo</title>
+    <link rel="stylesheet" th:href="@{/css/weygo.css}">
+</head>
+<body class="auth">
+<main class="card">
+    <header>
+        <a class="back" th:href="@{/}" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg></a>
+        <span class="logo">WeyGo</span>
+    </header>
+    <div class="auth-intro">
+        <div><span th:text="${role.title}">Пассажир</span><h1>Вход</h1></div>
+        <img th:if="${role.name() != 'ADMIN'}" th:src="${role.name() == 'DRIVER'} ? @{/ride-ui/cars/business.png} : @{/ride-ui/cars/comfort.png}" alt="">
+    </div>
+    <p class="error" role="alert" th:if="${param.error != null}">Неверный логин или пароль</p>
+    <p class="note" role="status" th:if="${param.registered != null and role.name() != 'ADMIN'}">Аккаунт создан. Введите телефон и пароль.</p>
+    <form method="post" th:action="@{${role.login}}" th:with="admin=${role.name() == 'ADMIN'}"
+          th:attr="autocomplete=${admin ? 'off' : 'on'}">
+        <label>
+            <span th:text="${admin ? 'Логин' : 'Телефон'}">Телефон</span>
+            <input name="username" th:type="${admin ? 'text' : 'tel'}" required
+                   th:placeholder="${admin ? 'Введите логин' : '+996 700 000 000'}"
+                   th:autocomplete="${admin ? 'off' : 'username'}">
+        </label>
+        <label>Пароль
+            <input type="password" name="password" placeholder="Введите пароль" required
+                   th:autocomplete="${admin ? 'off' : 'current-password'}">
+        </label>
+        <button class="primary" type="submit">Войти</button>
+    </form>
+    <a class="button secondary" th:if="${role.name() == 'CLIENT'}" th:href="@{/register/client}">Создать аккаунт</a>
+    <a class="button secondary" th:if="${role.name() == 'DRIVER'}" th:href="@{/register/driver}">Создать аккаунт</a>
+</main>
+</body>
+</html>
